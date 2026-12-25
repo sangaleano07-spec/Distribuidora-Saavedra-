@@ -1,0 +1,44 @@
+DISTRIBUIDORA SAAVEDRA — PWA v1.1.0
+===================================
+
+IDENTIDAD VISUAL
+- saavedra-logo.jpg: logotipo oficial proporcionado para la aplicación.
+- icon-192.png, icon-512.png e icon-maskable-512.png: iconos de instalación PWA.
+
+TODOS LOS ARCHIVOS ESTÁN DIRECTAMENTE EN LA RAÍZ
+No hay carpetas internas. Al subir a GitHub, seleccioná y cargá todos estos archivos en la raíz del repositorio:
+  index.html
+  style.css
+  app.js
+  manifest.json
+  sw.js
+  saavedra-logo.jpg
+  icon-192.png
+  icon-512.png
+  icon-maskable-512.png
+  LEEME.txt
+
+PUBLICAR EN GITHUB PAGES
+1. Descomprimí el ZIP.
+2. Subí todos los archivos anteriores directamente a la raíz del repositorio.
+3. Confirmá los cambios en la rama principal (normalmente main).
+4. En GitHub: Settings > Pages.
+5. En Build and deployment seleccioná Deploy from a branch.
+6. Elegí la rama main y la carpeta / (root). Guardá.
+7. Esperá la publicación y abrí la URL HTTPS.
+
+ACCESO INICIAL
+PIN inicial: 2468. Después de ingresar, cambialo desde Configuración.
+
+INSTALACIÓN
+- Android: abrir la URL en Chrome y elegir Instalar aplicación o Agregar a pantalla de inicio.
+- iPhone/iPad: abrir en Safari, Compartir > Agregar a pantalla de inicio.
+
+DATOS Y RESPALDOS
+- Los registros se guardan en el almacenamiento local del navegador/dispositivo.
+- Puede funcionar sin conexión después de la primera carga.
+- Los datos no se sincronizan automáticamente entre dispositivos.
+- Exportá respaldos periódicamente desde Configuración. Restaurar reemplaza los datos existentes.
+
+IMPORTANTE
+Es una versión de gestión local. El balance de caja no constituye por sí solo una utilidad contable o tributaria. No emite comprobantes fiscales ni se conecta a DNIT o bancos. El catálogo comparte texto y precios por WhatsApp, pero no adjunta automáticamente fotografías. El PIN es una protección básica de interfaz, no autenticación avanzada ni cifrado. Para compartir datos entre dispositivos se requiere backend y sincronización segura.

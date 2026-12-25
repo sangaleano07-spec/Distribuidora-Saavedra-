@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171b20">
+  <meta name="description" content="Sistema integral de compras, ventas, acopio e inventario de Distribuidora Saavedra.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Saavedra">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Distribuidora Saavedra</title>
+</head>
+<body>
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <img class="brand-logo-lock" src="./saavedra-logo.jpg" alt="Distribuidora Saavedra — Logística y Distribución">
+      <p class="eyebrow">SISTEMA DE GESTIÓN COMERCIAL</p>
+      <h1>Distribuidora Saavedra</h1>
+      <p class="muted">Ingresá tu PIN para acceder al panel.</p>
+      <form id="unlockForm">
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN de acceso" autocomplete="current-password" required>
+        <button class="btn primary full" type="submit">Ingresar</button>
+      </form>
+      <small class="muted">PIN inicial: 2468 · Podés cambiarlo en Configuración.</small>
+      <p id="lockMessage" class="error"></p>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-logo-small" src="./saavedra-logo.jpg" alt="Logo Distribuidora Saavedra">
+        <div><strong>SAAVEDRA</strong><small>GESTIÓN COMERCIAL</small></div>
+      </div>
+      <nav id="sideNav" class="side-nav">
+        <button class="nav-item active" data-view="dashboard"><span>▦</span> Inicio</button>
+        <button class="nav-item" data-view="scrap"><span>⚖</span> Acopio y chatarra</button>
+        <button class="nav-item" data-view="inventory"><span>▤</span> Inventario</button>
+        <button class="nav-item" data-view="purchases"><span>＋</span> Compras</button>
+        <button class="nav-item" data-view="sales"><span>↗</span> Ventas</button>
+        <button class="nav-item" data-view="contacts"><span>♙</span> Contactos</button>
+        <button class="nav-item" data-view="finance"><span>₲</span> Caja y finanzas</button>
+        <button class="nav-item" data-view="logistics"><span>▰</span> Logística</button>
+        <button class="nav-item" data-view="reports"><span>▥</span> Informes</button>
+        <button class="nav-item" data-view="catalog"><span>▧</span> Catálogo</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Configuración</button>
+      </nav>
+      <div class="sidebar-foot"><span class="status-dot"></span> Modo local · Offline disponible</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menuToggle" class="icon-btn mobile-only" aria-label="Abrir menú">☰</button>
+        <div><p class="eyebrow">CENTRO DE OPERACIONES</p><h1 id="pageTitle">Panel principal</h1></div>
+        <div class="top-actions"><span id="todayLabel" class="date-label"></span><button id="lockBtn" class="btn ghost">Bloquear</button></div>
+      </header>
+
+      <section id="dashboard" class="view active">
+        <div class="welcome"><div><p class="eyebrow">DISTRIBUIDORA SAAVEDRA</p><h2>Controlá cada operación de tu negocio.</h2><p>Comprá, registrá, almacená y revendé con control de costos y ganancias.</p></div><img class="welcome-logo" src="./saavedra-logo.jpg" alt="Distribuidora Saavedra — Logística y Distribución"></div>
+        <div class="stats-grid" id="dashboardStats"></div>
+        <div class="section-head"><div><h2>Operaciones rápidas</h2><p>Accesos directos para el trabajo diario.</p></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-quick="scrap"><b>⚖</b><strong>Registrar acopio</strong><small>Compra por peso</small></button>
+          <button class="quick-card" data-quick="purchases"><b>＋</b><strong>Registrar compra</strong><small>Mercadería y herramientas</small></button>
+          <button class="quick-card" data-quick="sales"><b>↗</b><strong>Registrar venta</strong><small>Salida de mercadería</small></button>
+          <button class="quick-card" data-quick="finance"><b>₲</b><strong>Movimiento de caja</strong><small>Ingreso o gasto</small></button>
+        </div>
+        <div class="two-col">
+          <div class="panel"><div class="section-head"><div><h2>Últimos movimientos</h2><p>Actividad reciente del negocio.</p></div></div><div id="recentMovements" class="list"></div></div>
+          <div class="panel"><div class="section-head"><div><h2>Alertas de inventario</h2><p>Productos que necesitan atención.</p></div></div><div id="stockAlerts" class="list"></div></div>
+        </div>
+      </section>
+
+      <section id="scrap" class="view">
+        <div class="section-head"><div><h2>Acopio y chatarra</h2><p>Compras por peso, materiales y costos asociados.</p></div><button class="btn primary" data-add="scrap">＋ Registrar acopio</button></div>
+        <div class="stats-grid compact" id="scrapStats"></div>
+        <div class="toolbar"><input id="scrapSearch" placeholder="Buscar material o proveedor…"><select id="scrapFilter"><option value="">Todos los materiales</option></select></div>
+        <div id="scrapList" class="cards-grid"></div>
+      </section>
+
+      <section id="inventory" class="view">
+        <div class="section-head"><div><h2>Inventario general</h2><p>Herramientas, productos, repuestos y mercadería de cualquier rubro.</p></div><button class="btn primary" data-add="product">＋ Nuevo producto</button></div>
+        <div class="toolbar"><input id="productSearch" placeholder="Buscar producto, marca o código…"><select id="productCategory"><option value="">Todas las categorías</option></select></div>
+        <div id="productList" class="cards-grid"></div>
+      </section>
+
+      <section id="purchases" class="view">
+        <div class="section-head"><div><h2>Compras</h2><p>Registro de adquisiciones, proveedores y costo de mercadería.</p></div><button class="btn primary" data-add="purchase">＋ Registrar compra</button></div>
+        <div id="purchaseList" class="list panel"></div>
+      </section>
+
+      <section id="sales" class="view">
+        <div class="section-head"><div><h2>Ventas</h2><p>Registrá ventas por unidad, kilogramo o lote.</p></div><button class="btn primary" data-add="sale">＋ Registrar venta</button></div>
+        <div id="saleList" class="list panel"></div>
+      </section>
+
+      <section id="contacts" class="view">
+        <div class="section-head"><div><h2>Clientes y proveedores</h2><p>Agenda comercial e historial de relaciones.</p></div><button class="btn primary" data-add="contact">＋ Agregar contacto</button></div>
+        <div class="toolbar"><input id="contactSearch" placeholder="Buscar nombre, teléfono o localidad…"></div>
+        <div id="contactList" class="cards-grid"></div>
+      </section>
+
+      <section id="finance" class="view">
+        <div class="section-head"><div><h2>Caja y finanzas</h2><p>Ingresos, gastos, saldo y movimientos de caja.</p></div><button class="btn primary" data-add="movement">＋ Movimiento</button></div>
+        <div class="stats-grid compact" id="financeStats"></div>
+        <div class="toolbar"><select id="financePeriod"><option value="all">Todo el historial</option><option value="month">Este mes</option><option value="today">Hoy</option></select><button class="btn secondary" id="exportFinance">Exportar CSV</button></div>
+        <div id="movementList" class="list panel"></div>
+      </section>
+
+      <section id="logistics" class="view">
+        <div class="section-head"><div><h2>Transporte y logística</h2><p>Fletes, combustible, traslados y entregas.</p></div><button class="btn primary" data-add="logistic">＋ Registrar gasto / flete</button></div>
+        <div id="logisticsList" class="list panel"></div>
+      </section>
+
+      <section id="reports" class="view">
+        <div class="section-head"><div><h2>Estadísticas e informes</h2><p>Resumen de rentabilidad y actividad comercial.</p></div><button class="btn secondary" id="exportBackup">Descargar respaldo JSON</button></div>
+        <div id="reportContent" class="report-grid"></div>
+      </section>
+
+      <section id="catalog" class="view">
+        <div class="section-head"><div><h2>Catálogo comercial</h2><p>Prepará productos para compartir por WhatsApp.</p></div><button class="btn secondary" id="shareCatalog">Compartir catálogo</button></div>
+        <div id="catalogList" class="cards-grid"></div>
+      </section>
+
+      <section id="settings" class="view">
+        <div class="section-head"><div><h2>Configuración</h2><p>Seguridad, datos del negocio y copias de respaldo.</p></div></div>
+        <div class="settings-grid">
+          <div class="panel"><h3>Seguridad</h3><p class="muted">El PIN protege el acceso en este dispositivo.</p><button class="btn secondary" id="changePin">Cambiar PIN</button></div>
+          <div class="panel"><h3>Respaldo de datos</h3><p class="muted">Guardá una copia periódica de tus registros.</p><div class="button-row"><button class="btn secondary" id="backupBtn">Exportar respaldo</button><label class="btn secondary file-btn">Restaurar<input id="restoreFile" type="file" accept="application/json"></label></div></div>
+          <div class="panel"><h3>Datos del negocio</h3><label class="field">Nombre comercial<input id="businessName" value="Distribuidora Saavedra"></label><label class="field">WhatsApp comercial<input id="businessPhone" placeholder="5959XXXXXXXX"></label><button class="btn primary" id="saveBusiness">Guardar datos</button></div>
+          <div class="panel"><h3>Instalación</h3><p class="muted">Instalá esta PWA desde el menú del navegador: “Agregar a pantalla de inicio” o “Instalar aplicación”.</p><p id="installStatus" class="small-note">La aplicación puede funcionar sin conexión después de la primera carga.</p><button class="btn secondary" id="installBtn" hidden>Instalar aplicación</button></div>
+        </div>
+      </section>
+
+      <footer class="footer">DISTRIBUIDORA SAAVEDRA · Sistema de gestión comercial · <span id="versionLabel">Versión 1.0.0</span></footer>
+    </main>
+  </div>
+
+  <dialog id="editor">
+    <form id="editorForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">REGISTRO COMERCIAL</p><h2 id="editorTitle">Nuevo registro</h2></div><button type="button" id="closeEditor" class="icon-btn">✕</button></div>
+      <div id="editorFields" class="form-grid"></div>
+      <div class="dialog-actions"><button type="button" class="btn ghost" id="cancelEditor">Cancelar</button><button type="submit" class="btn primary">Guardar registro</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
